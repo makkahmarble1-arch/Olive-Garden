@@ -476,3 +476,10 @@ Apply to the homepage, every category page, shared components, and all future pa
 - **Allergy safety stays:** point to the allergen list on the dish's item page and tell the visitor to inform their server. Never imply a dish is safe.
 - **Important pages keep their links:** About, Contact, Privacy Policy, Terms, Disclaimer, Editorial Policy, How We Check Prices.
 - **Check:** crawl the build. Every non-legal page has at most one external link, and it is `https://www.olivegarden.com/`.
+
+## llms.txt (2026-11-29)
+
+- `public/llms.txt` (served at `/llms.txt`, llmstxt.org format) lists every published, indexable page with its canonical URL, grouped by topic; legal pages are under "Optional".
+- It is **generated** from the live sitemap and each page's own title, description, canonical and robots tag: `node scripts/generate-llms-txt.mjs` (optional site URL argument). Never hand-edit URLs.
+- Re-run it after publishing, removing, or renaming pages. A live page without a group stops the script: add it to the `MAIN` or `ITEMS` groups in the script.
+- Item pages get price-free descriptions so the file never shows outdated prices.
