@@ -70,9 +70,10 @@ Totals: **146 products → 131 rating keys** (15 products share). A14 is split p
 | `lib/ratings.ts` | Server: `getRatingSummaries()` reads all 146 products with ONE `get_rating_summaries` call. `'use cache'`, `cacheLife("minutes")`, tag `ratings` (the voting API will refresh it) |
 | `app/api/ratings/route.ts` | `GET /api/ratings`: `{ available, ratings: { [productId]: { average, count } } }`, only products with votes. Runs per request since 2026-11-14 (section 9.6); the database is still read at most about once a minute (`"use cache"` in `lib/ratings.ts`), and success responses are CDN-cached for 60 s (`s-maxage=60, stale-while-revalidate=3540`) |
 | `lib/rating-types.ts` | Shared types |
-| `components/rating/rating-store.ts` | Browser: ONE `fetch("/api/ratings")` per page view, shared by every rating on the page (`useSyncExternalStore`, so no provider component is needed) |
+| `components/rating/RatingController.tsx` | Browser (since the performance audit of 2026-12-05, owner-approved Option B): ONE client component per page, mounted in `app/layout.tsx`. ONE `fetch("/api/ratings")` per page view (only if the page has rating rows; one retry after 4 s), ratings stored per rating key, and every row's clicks, hover, keyboard and feedback handled through event delegation. One polite live region announces "Saving…" / the result |
+| `components/rating/rating-markup.ts` | HTML of one rating row (shared by `RatingSummary` and the controller), accessible labels, bubble classes |
 | `components/rating/StarRating.tsx` | Golden stars drawn with CSS (`og-star`, `og-star-btn` in `app/globals.css`, Lesson 7.5): 18 px outline + gold fill whose width is `--fill`, one element per star (smaller DOM). `starFillStyle()` and a display-only `StarRating` |
-| `components/rating/RatingSummary.tsx` | Always-visible row (owner design review): five individually selectable stars, then `(0)` when unrated or `4.3 (12)` with real votes (12 px text). Centered on cards, left-aligned in tables. Screen readers hear "Rating for {item}: not rated yet, 0 ratings". Keyboard: one Tab stop, Left/Right/Home/End, Enter/Space. Touch target 24 × 44 px per star without enlarging the 18 px star. Golden hover preview only once voting is open. After a press, a short label says "Voting opens soon. Not saved" (no layout shift) |
+| `components/rating/RatingSummary.tsx` | Stateless since 2026-12-05 (no hooks or handlers): the stars are inner HTML that React does not hydrate; `RatingController` runs them. Always-visible row (owner design review): five individually selectable stars, then `(0)` when unrated or `4.3 (12)` with real votes (12 px text). Centered on cards, left-aligned in tables. Screen readers hear "Rating for {item}: not rated yet, 0 ratings". Keyboard: one Tab stop, Left/Right/Home/End, Enter/Space. Touch target 24 × 44 px per star without enlarging the 18 px star. Golden hover preview only once voting is open. After a press, a short label says "Voting opens soon. Not saved" (no layout shift) |
 | `lib/rating-vote.ts` | `submitVote()` and `VOTING_OPEN = false`: placeholder until Lesson 7.4.5. Sends nothing and returns "unavailable", so the UI says "Voting opens soon. Not saved". It never reports a fake success |
 
 Where ratings appear (always by canonical `productId`, so the same product shows the same rating everywhere):
@@ -138,7 +139,7 @@ Browser (star click)
           (database: one vote per visitor per rating key, rate limits)  429 rate_limited / 503 unavailable
        7. revalidateTag("ratings") so the next page view shows the new totals
      <- 200 {"ok":true,"result":"created|updated|unchanged","ratingKey","average","count"}
-  -> every card with the same rating key updates at once (rating-store applyVote)
+  -> every card with the same rating key updates at once (RatingController)
 ```
 
 | File | Purpose |
@@ -147,7 +148,7 @@ Browser (star click)
 | `lib/supabase-admin.ts` | Privileged client with `SUPABASE_SECRET_KEY`; starts with `import "server-only"`, so the build fails if browser code ever imports it |
 | `lib/rating-visitor.ts` | `server-only`: visitor cookie, HMAC hashes, trusted client IP |
 | `lib/rating-vote.ts` | Browser: `submitVote()` posts to the API; "saved" only when the server says `ok: true` |
-| `components/rating/rating-store.ts` | Ratings stored per rating key; `applyVote()` updates only the cards of that key |
+| `components/rating/RatingController.tsx` | Ratings stored per rating key; a confirmed vote repaints only the rows of that key |
 | `scripts/test-rating-api.mjs` | `npm run test:rating-api`: 20 security checks that are all rejected before any database write (safe on the real database) |
 
 **Visitor identification**
@@ -311,7 +312,7 @@ Tested on a local copy: a wrong count or a count of 0 deleted nothing; the corre
 - `getRatingSummaries()` is unchanged (`"use cache"`, `cacheLife("minutes")`, tag refreshed by the vote API), so the database is still read at most about once a minute.
 - Success responses are CDN-cached as before: `public, s-maxage=60, stale-while-revalidate=3540`.
 - A database failure returns `{ available: false, keys: {}, ratings: {} }` with HTTP 200 and `Cache-Control: no-store`, for that request only. The next request tries again.
-- The browser shows "Ratings unavailable", never zero votes (`rating-store.ts` rejects `available: false`).
+- The browser shows "Ratings unavailable", never zero votes (`RatingController.tsx` rejects `available: false`).
 
 Unchanged: the vote API, duplicate-vote protection, rate limits, RLS, and server-only keys. No error details or keys are sent to the browser.
 

@@ -38,7 +38,7 @@ function CardImage({ offering }: { offering: MenuOffering }) {
         width={image.width}
         height={image.height}
         sizes="(min-width: 1152px) 270px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, (min-width: 360px) 46vw, 92vw"
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        className="og-card-img"
       />
     );
   }
@@ -94,8 +94,8 @@ export default function MenuItemCard({ offering, searchable = false, showRating 
       data-menu-item={searchable ? "" : undefined}
       data-search={searchable ? searchText(offering.displayName, offering.officialName, offering.inventoryName) : undefined}
     >
-      <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card-bg shadow-[0_1px_2px_rgba(40,55,15,0.05),0_8px_20px_-14px_rgba(40,55,15,0.35)] transition-[border-color,box-shadow] duration-200 hover:border-brand-dark/45 hover:shadow-[0_1px_2px_rgba(40,55,15,0.06),0_12px_24px_-14px_rgba(40,55,15,0.45)]">
-        <div className="relative aspect-[4/3] overflow-hidden bg-brand-tint">
+      <div className="og-card">
+        <div className="og-card-media">
           {detailHref ? (
             // Same destination as the name link: hidden from keyboard and screen readers to avoid a duplicate stop.
             <Link href={detailHref} tabIndex={-1} aria-hidden="true" className="block h-full w-full">
@@ -109,7 +109,7 @@ export default function MenuItemCard({ offering, searchable = false, showRating 
               {badges.map((badge) => (
                 <span
                   key={badge}
-                  className="rounded-md bg-brand-dark/95 px-2 py-0.5 text-[0.7rem] leading-5 font-medium text-white shadow-sm"
+                  className="og-card-badge"
                 >
                   {badge}
                 </span>
@@ -128,13 +128,13 @@ export default function MenuItemCard({ offering, searchable = false, showRating 
           )}
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 p-3 sm:gap-2.5 sm:p-4">
+        <div className="og-card-body">
           <div>
-            <p className="font-display text-base leading-snug font-bold text-hero-deep sm:text-[1.05rem]">
+            <p className="og-card-title">
               {detailHref ? (
                 <Link
                   href={detailHref}
-                  className="underline-offset-4 hover:text-brand-dark hover:underline focus-visible:outline-2 focus-visible:outline-brand-dark"
+                  className="og-card-link"
                 >
                   {offering.displayName}
                 </Link>
@@ -175,12 +175,12 @@ export default function MenuItemCard({ offering, searchable = false, showRating 
             </p>
           )}
 
-          {offering.description && <p className="text-sm leading-[1.6] text-card-text">{offering.description}</p>}
+          {offering.description && <p className="og-card-desc">{offering.description}</p>}
 
           {detailHref && (
             <Link
               href={detailHref}
-              className="inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-brand-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand-dark -my-2"
+              className="og-card-more"
             >
               View details<span className="sr-only">: {offering.displayName}</span>
               <span aria-hidden="true">&rarr;</span>
@@ -188,7 +188,7 @@ export default function MenuItemCard({ offering, searchable = false, showRating 
           )}
 
           {showRating && (
-            <div className="og-rating-box mt-auto border-t border-card-border pt-2.5">
+            <div className="og-rating-box og-card-rating">
               <RatingSummary productId={offering.productId} itemName={offering.displayName} />
             </div>
           )}

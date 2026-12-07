@@ -7,7 +7,15 @@ import { buildIndex, searchIndex, type SearchEntry } from "@/lib/site-search";
 type Index = ReturnType<typeof buildIndex>;
 let cachedIndex: Promise<Index> | null = null;
 
-/** Loads the small search index once per page view (on first use). */
+/**
+ * Loads the small search index once per page view, on first sign of use:
+ * pointer over / touch on the search box, or the mobile search button
+ * (performance audit 2026-12-05). Pages where nobody searches never load it.
+ */
+export function preloadSearchIndex() {
+  loadIndex().catch(() => {});
+}
+
 function loadIndex(): Promise<Index> {
   cachedIndex ??= fetch("/api/search-index")
     .then((res) => (res.ok ? (res.json() as Promise<SearchEntry[]>) : Promise.reject(new Error(String(res.status)))))
@@ -104,7 +112,7 @@ export default function SiteSearch({ autoFocus = false, onNavigate }: SiteSearch
   }
 
   return (
-    <div ref={rootRef} className="relative w-full">
+    <div ref={rootRef} className="relative w-full" onPointerEnter={preloadSearchIndex} onTouchStart={preloadSearchIndex}>
       <form role="search" onSubmit={onSubmit} className="relative flex items-center">
         <label htmlFor={`${id}-input`} className="sr-only">
           Search menus, prices, and more

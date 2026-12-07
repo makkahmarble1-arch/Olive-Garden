@@ -28,7 +28,7 @@ export default function PriceBlock({ values, priceTag }: PriceBlockProps) {
 
   return (
     <div className="space-y-1">
-      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      <p className="og-price-row">
         {priceTag && !values.priceIsNote && (
           <span className="rounded bg-brand-dark px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-wide text-white uppercase">
             {priceTag}
@@ -37,7 +37,7 @@ export default function PriceBlock({ values, priceTag }: PriceBlockProps) {
         {values.priceIsNote ? (
           <span className="text-sm leading-5 text-muted">{values.price}</span>
         ) : (
-          <span className="text-xl leading-7 font-bold text-brand-dark tabular-nums">
+          <span className="og-price">
             <span className="sr-only">Price: </span>
             {values.price}
           </span>
@@ -48,7 +48,7 @@ export default function PriceBlock({ values, priceTag }: PriceBlockProps) {
             {values.calories}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-kcal-bg px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-kcal-text tabular-nums">
+          <span className="og-kcal">
             <Flame />
             <span className="sr-only">Calories: </span>
             {values.calories}

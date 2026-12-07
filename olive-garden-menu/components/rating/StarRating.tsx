@@ -12,10 +12,16 @@ import type { CSSProperties } from "react";
 /** Star size in px (owner request: about 18 px). Must match app/globals.css. */
 export const STAR_SIZE = 18;
 
+/** CSS value of --fill for one star: 0-1 in steps of 0.01, or null for 0 (outline only). */
+export function starFillValue(fill: number): string | null {
+  const amount = Math.round(Math.max(0, Math.min(1, fill)) * 100) / 100;
+  return amount > 0 ? String(amount) : null;
+}
+
 /** Inline style for one star: fill 0-1 (0 = outline only). */
 export function starFillStyle(fill: number): CSSProperties | undefined {
-  const amount = Math.max(0, Math.min(1, fill));
-  return amount > 0 ? ({ "--fill": `${Math.round(amount * 100)}%` } as CSSProperties) : undefined;
+  const value = starFillValue(fill);
+  return value ? ({ "--fill": value } as CSSProperties) : undefined;
 }
 
 /**

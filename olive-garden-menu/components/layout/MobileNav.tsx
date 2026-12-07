@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import type { NavItem } from "@/lib/navigation";
-import SiteSearch from "./SiteSearch";
+import SiteSearch, { preloadSearchIndex } from "./SiteSearch";
 import { isCurrent } from "./DesktopNav";
 
 /**
@@ -40,7 +40,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
   return (
     <>
       <div className="flex items-center gap-1 lg:hidden">
-        <button type="button" aria-expanded={panel === "search"} aria-controls={searchId} onClick={() => toggle("search")} className={iconButton}>
+        <button type="button" aria-expanded={panel === "search"} aria-controls={searchId} onPointerDown={preloadSearchIndex} onClick={() => toggle("search")} className={iconButton}>
           <span className="sr-only">{panel === "search" ? "Close search" : "Search menus, prices, and more"}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
             {panel === "search" ? <path d="M6 6l12 12M18 6L6 18" /> : <><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></>}

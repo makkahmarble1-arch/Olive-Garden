@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { getOfferingImage, getOffering } from "@/lib/content";
 import { getLiveProductPage, getProductPageData, getRenderableProductPages, productPath } from "@/lib/product-pages";
 import ProductPageLayout from "@/components/product/ProductPageLayout";
-import Container from "@/components/layout/Container";
 
 /**
  * Individual menu item pages: /menu/{slug} (first sample: /menu/fried-mozzarella).
@@ -41,34 +39,19 @@ export async function generateMetadata({ params }: PageProps<"/menu/[slug]">): P
 }
 
 /**
- * `params` is read inside <Suspense> (Next.js 16 instant navigation,
- * node_modules/next/dist/docs/01-app/02-guides/instant-navigation.md), so the
- * route shell can render at once on client navigations. Live pages are fully
- * prerendered, so visitors normally never see the fallback.
+ * `params` is read directly (same as app/[category]/page.tsx): every live
+ * page is fully prerendered by generateStaticParams, so the whole page is in
+ * the static HTML.
+ *
+ * Performance audit 2026-12-05 (docs/PERFORMANCE_AUDIT.md): the earlier
+ * page-level <Suspense> made React send the (large) finished page AFTER a
+ * short fallback and swap it in with a script. On phones the footer first
+ * appeared inside the screen and then jumped down (CLS 0.174), and the hero
+ * photo (LCP) only painted after the swap.
  */
-export default function ProductPage({ params }: PageProps<"/menu/[slug]">) {
-  return (
-    <Suspense fallback={<ProductPageFallback />}>
-      <ProductPageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function ProductPageContent({ params }: { params: PageProps<"/menu/[slug]">["params"] }) {
+export default async function ProductPage({ params }: PageProps<"/menu/[slug]">) {
   const { slug } = await params;
   const page = getLiveProductPage(slug);
   if (!page) notFound();
   return <ProductPageLayout data={getProductPageData(page)} />;
-}
-
-/** Same size as the hero, so nothing jumps when the page appears. */
-function ProductPageFallback() {
-  return (
-    <div className="py-6 md:py-10" aria-busy="true">
-      <Container>
-        <div className="h-5 w-64 max-w-full rounded bg-brand-tint" />
-        <div className="mt-5 h-[34rem] rounded-3xl border border-card-border bg-header-cream md:h-[30rem]" />
-      </Container>
-    </div>
-  );
 }
