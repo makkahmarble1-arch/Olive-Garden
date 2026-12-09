@@ -54,9 +54,11 @@
 
 ## 4. Analytics (GA4 / Clarity), if wanted
 
-- [ ] Owner decision on the tool(s).
-- [ ] Consent: Google Consent Mode v2 with the same CMP for EEA/UK/CH. Clarity also needs a consent signal there.
-- [ ] Update the Privacy Policy analytics section and the cookie table before activation.
+- [x] Owner decision on the tool(s): **GA4** (2026-12-09, `G-XFRENX0DFN`). Clarity: not decided.
+- [x] GA4 code: `@next/third-parties/google` in `app/layout.tsx` via `components/analytics/`, gated by `lib/analytics.ts` (env var + Vercel Production + public domain + hostname check in the browser).
+- [ ] Consent: Google Consent Mode v2 with the same CMP for EEA/UK/CH. **Interim (2026-12-09):** Consent Mode defaults deny `analytics_storage` in EEA/UK/CH and all ad signals everywhere; no CMP and no banner yet. Clarity also needs a consent signal there.
+- [x] Update the Privacy Policy analytics section and the cookie table before activation (2026-12-09).
+- [ ] GA4 admin (owner): data retention 2 months, Google signals off, ad personalization off, Enhanced Measurement with history events on (the Privacy Policy states these).
 
 ## 5. Lesson 9.8 update (2026-11-14)
 
@@ -67,7 +69,7 @@
   - re-check time-sensitive offers
   - legal review of the trademark in the domain and name
 
-### Analytics preparation (GA4 / Microsoft Clarity): not installed
+### Analytics preparation (GA4 / Microsoft Clarity): GA4 installed 2026-12-09, Clarity not installed
 
 | Topic | Requirement / plan |
 |---|---|

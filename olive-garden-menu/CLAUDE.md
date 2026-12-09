@@ -180,7 +180,7 @@ where it is needed. Never fill gaps with invented data.
   photo exists, use a placeholder clearly labeled as a placeholder.
 - Blog topics/outlines: provided in the blog phase.
 - GitHub: set up in the deployment phase; default branch `main`.
-- Analytics and ads: **do not implement** until the final integration phase.
+- Analytics: **GA4 installed** (owner request 2026-12-09): `lib/analytics.ts` + `components/analytics/` in `app/layout.tsx`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` set in Vercel Production only; loads only on the production deployment and domain. Consent Mode v2 defaults: ads denied everywhere, analytics storage denied in EEA/UK/CH (no CMP yet). Never send personal data (names, emails, messages, ratings) to GA; no manual page_view events (Enhanced Measurement counts client-side navigation). Ads: **do not implement** until the final integration phase.
 
 ## Content and accuracy rules
 
@@ -324,7 +324,7 @@ Apply to the homepage, every category page, shared components, and all future pa
 - Change both the inventory and the policy (and the real `updatedAt`) **before** adding cookies, providers, analytics, or ads.
 - Legal pages show **complete** "Effective date" and "Last updated" dates (`effectiveAt`/`updatedAt`; owner decision 2026-11-14). This is an exception to the month-year rule, which still applies to all menu and verification dates.
 - Retention (owner, 2026-11-14): contact emails up to 12 months (manual monthly mailbox review); ratings have no fixed expiration (manual deletion on request or for moderation). Do not describe these as automated.
-- AdSense, GA4, and Clarity are planned only. No script, no fake consent banner. Steps: `docs/GOOGLE_ADSENSE_COMPLIANCE_CHECKLIST.md`. Open legal items: `docs/LEGAL_PAGES_REVIEW.md`.
+- GA4 is active (see "Owner decisions"); AdSense and Clarity are planned only. No AdSense/Clarity script, no fake consent banner. Steps: `docs/GOOGLE_ADSENSE_COMPLIANCE_CHECKLIST.md`. Open legal items: `docs/LEGAL_PAGES_REVIEW.md`.
 
 ## Editorial pages (Lesson 9.7)
 

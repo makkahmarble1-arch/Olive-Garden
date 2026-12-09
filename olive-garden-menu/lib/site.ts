@@ -15,7 +15,7 @@ function getSiteUrl(): string {
 }
 
 /** A real public https domain (not localhost, not a *.vercel.app deployment address). */
-function isPublicSiteUrl(url: string): boolean {
+export function isPublicSiteUrl(url: string): boolean {
   return /^https:\/\/[^/]+$/.test(url) && !/localhost|127\.0\.0\.1|\.vercel\.app$/i.test(url);
 }
 

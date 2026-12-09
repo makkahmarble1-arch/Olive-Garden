@@ -6,6 +6,7 @@ import SkipLink from "@/components/layout/SkipLink";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import RatingController from "@/components/rating/RatingController";
+import Analytics from "@/components/analytics/Analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -56,6 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         {/* One controller runs every rating row of the page (performance audit 2026-12-05). */}
         <RatingController />
+        {/* Google Analytics 4: production domain only (lib/analytics.ts). */}
+        <Analytics />
       </body>
     </html>
   );

@@ -76,7 +76,8 @@ export const infoPages: Record<"about" | "contact" | "editorial" | "prices" | "p
       "Learn how Olive Garden Menu Prices handles visitor information, cookies, anonymous ratings, contact messages, advertising and privacy choices.",
     keywords: ["privacy", "cookies", "data", "ratings", "personal information", "adsense"],
     status: "published",
-    updatedAt: "2026-11-14",
+    // 2026-12-09: Google Analytics 4 added (analytics, cookies, providers, retention sections).
+    updatedAt: "2026-12-09",
     effectiveAt: "2026-11-14",
   },
   terms: {

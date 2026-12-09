@@ -36,8 +36,9 @@ const title = Object.fromEntries(SECTIONS) as Record<(typeof SECTIONS)[number][0
 
 /**
  * /privacy-policy (Lesson 9.6). Describes ONLY what the code does
- * (docs/PRIVACY_DATA_INVENTORY.md). Advertising and analytics are described
- * as planned, not active; update this page before enabling either.
+ * (docs/PRIVACY_DATA_INVENTORY.md). Google Analytics 4 is active on the
+ * production domain (2026-12-09, lib/analytics.ts); advertising is described
+ * as planned, not active; update this page before enabling it.
  */
 export default function PrivacyPolicyPage() {
   const email = publicContactEmail();
@@ -64,9 +65,9 @@ export default function PrivacyPolicyPage() {
           payments.
         </p>
         <p>
-          We collect a small amount of information when you choose to rate a dish or send us a message, and our service
-          providers process technical information needed to deliver the website. This policy describes those cases as
-          they work today.
+          We collect a small amount of information when you choose to rate a dish or send us a message, our service
+          providers process technical information needed to deliver the website, and we use Google Analytics to
+          understand, in aggregate, how the website is used. This policy describes those cases as they work today.
         </p>
       </InfoSection>
 
@@ -104,8 +105,12 @@ export default function PrivacyPolicyPage() {
           policies (see <InfoLink href="#third-party-services">Third-Party Services</InfoLink>).
         </p>
         <p>
-          We do not ask for sensitive information, and we do not keep a record of which menu pages you read. Please do
-          not include sensitive personal details (for example health or financial information) in a contact message.
+          We also use Google Analytics to measure which pages are visited and how the site is used, as described in{" "}
+          <InfoLink href="#analytics">Analytics Services</InfoLink>.
+        </p>
+        <p>
+          We do not ask for sensitive information. Please do not include sensitive personal details (for example health
+          or financial information) in a contact message.
         </p>
       </InfoSection>
 
@@ -115,6 +120,7 @@ export default function PrivacyPolicyPage() {
           <li>To limit automated or repeated voting and messaging, and to protect the website from abuse.</li>
           <li>To read and answer your messages, including corrections to menu information.</li>
           <li>To operate, secure, and troubleshoot the website.</li>
+          <li>To understand, in aggregate, which pages and features are useful, so we can improve the menu information (Google Analytics).</li>
         </ul>
         <p>
           We do not sell your personal information, and we do not use it to build advertising profiles. We do not send
@@ -123,7 +129,7 @@ export default function PrivacyPolicyPage() {
       </InfoSection>
 
       <InfoSection id="cookies" title={title.cookies}>
-        <p>The website currently sets one cookie, and only after you submit a rating:</p>
+        <p>The website uses these cookies:</p>
         <div className="overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[36rem] border-collapse text-left text-[0.95rem] leading-6">
             <caption className="sr-only">Cookies used by this website</caption>
@@ -143,20 +149,36 @@ export default function PrivacyPolicyPage() {
                   Set by our server; it cannot be read by page scripts (HttpOnly), is sent only over secure connections, and
                   only to this website (SameSite=Strict).
                 </td>
-                <td className="px-4 py-3">Functional (first-party)</td>
+                <td className="px-4 py-3">Functional (first-party), set only after you submit a rating</td>
                 <td className="px-4 py-3">Up to 400 days</td>
+              </tr>
+              <tr className="border-t border-line align-top">
+                <td className="px-4 py-3 font-mono text-sm">_ga</td>
+                <td className="px-4 py-3">
+                  Set by Google Analytics to tell visits from the same browser apart, so visitors can be counted. Not set
+                  for visitors in the European Economic Area, the United Kingdom, and Switzerland (see{" "}
+                  <InfoLink href="#analytics">Analytics Services</InfoLink>).
+                </td>
+                <td className="px-4 py-3">Analytics (Google Analytics, on our domain)</td>
+                <td className="px-4 py-3">Up to 2 years</td>
+              </tr>
+              <tr className="border-t border-line align-top">
+                <td className="px-4 py-3 font-mono text-sm">_ga_&lt;ID&gt;</td>
+                <td className="px-4 py-3">Set by Google Analytics to keep track of the current visit (session). Same regional rule as <span className="font-mono text-sm">_ga</span>.</td>
+                <td className="px-4 py-3">Analytics (Google Analytics, on our domain)</td>
+                <td className="px-4 py-3">Up to 2 years</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          We do not use analytics or advertising cookies today. Fonts and images are served from our own website, so
-          reading a page does not load files from font or ad providers. If you delete or block the cookie, the site still
-          works; a new rating will simply be counted as coming from a new visitor.
+          We do not use advertising cookies. Fonts and images are served from our own website; the only third-party
+          script is Google Analytics. If you delete or block cookies, the site still works; a new rating will simply be
+          counted as coming from a new visitor.
         </p>
         <p>
-          If we add advertising or analytics in the future, those services may set their own cookies or use similar
-          technologies. We will update this policy, and ask for consent where the law requires it, before they are used.
+          If we add advertising in the future, those services may set their own cookies or use similar technologies. We
+          will update this policy, and ask for consent where the law requires it, before they are used.
         </p>
       </InfoSection>
 
@@ -212,6 +234,11 @@ export default function PrivacyPolicyPage() {
             <strong className="font-semibold">Hostinger</strong> (our email mailbox): stores the emails we receive.{" "}
             <InfoLink href="https://www.hostinger.com/legal/privacy-policy">Hostinger privacy policy</InfoLink>
           </li>
+          <li>
+            <strong className="font-semibold">Google</strong> (Google Analytics, website statistics): receives the usage
+            data described in <InfoLink href="#analytics">Analytics Services</InfoLink>.{" "}
+            <InfoLink href="https://policies.google.com/privacy">Google privacy policy</InfoLink>
+          </li>
         </ul>
         <p>
           Our pages link to Olive Garden&apos;s official website and other external sites. When you follow those links,
@@ -256,11 +283,51 @@ export default function PrivacyPolicyPage() {
 
       <InfoSection id="analytics" title={title.analytics}>
         <p>
-          We do not use analytics services at this time, so we do not track how individual visitors move through the
-          site. We may add a service such as Google Analytics or Microsoft Clarity later to understand which pages are
-          useful. If we do, we will update this policy first, describe what the service collects, and ask for consent
-          where required.
+          We use Google Analytics 4, a web analytics service provided by Google, to understand in aggregate how visitors
+          use this website: for example, which pages are visited most, how visitors find the site, and which devices
+          and browsers they use. This helps us decide which menu information to improve.
         </p>
+        <ul className="list-disc space-y-2 pl-6 marker:text-brand-dark">
+          <li>
+            <strong className="font-semibold">What Google Analytics collects:</strong> the pages you view and their
+            titles, the page you came from, your approximate location (country, region, or city, derived from your IP
+            address), device type, browser, operating system, screen size, language, and interactions it measures
+            automatically, such as scrolling, clicks on links to other websites, file downloads (for example the menu
+            PDF), and starting or sending a form (not what you type).
+          </li>
+          <li>
+            <strong className="font-semibold">What we do not send:</strong> your name, email address, contact
+            messages, ratings, or any other information that directly identifies you.
+          </li>
+          <li>
+            <strong className="font-semibold">Cookies:</strong> Google Analytics uses the{" "}
+            <span className="font-mono text-sm">_ga</span> and <span className="font-mono text-sm">_ga_&lt;ID&gt;</span>{" "}
+            cookies described in <InfoLink href="#cookies">Cookies</InfoLink>.
+          </li>
+          <li>
+            <strong className="font-semibold">No advertising use:</strong> Google signals and advertising features are
+            turned off in our Google Analytics account, and we do not use analytics data for ads.
+          </li>
+          <li>
+            <strong className="font-semibold">Retention:</strong> our Google Analytics account keeps visitor-level and
+            event-level data for 2 months (the shortest option); after that only aggregated reports remain.
+          </li>
+          <li>
+            <strong className="font-semibold">Visitors in the European Economic Area, the United Kingdom, and
+            Switzerland:</strong> Google Analytics cookies are switched off for you (Google Consent Mode). Google then
+            receives only limited measurement signals without cookies or a stored identifier.
+          </li>
+          <li>
+            <strong className="font-semibold">Your choices:</strong> you can block or delete cookies in your browser, or
+            install the{" "}
+            <InfoLink href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</InfoLink>.
+            Learn{" "}
+            <InfoLink href="https://policies.google.com/technologies/partner-sites">
+              how Google uses information from sites or apps that use its services
+            </InfoLink>
+            .
+          </li>
+        </ul>
       </InfoSection>
 
       <InfoSection id="retention-security" title={title["retention-security"]}>
@@ -268,6 +335,7 @@ export default function PrivacyPolicyPage() {
           <li>Ratings and their hashed identifiers have no fixed expiration date. We delete a rating when we receive a legitimate deletion request that we can match to it, and we may remove ratings that appear automated, manipulated, or abusive.</li>
           <li>Rating abuse counters are short-lived: entries older than about two days are deleted automatically when new ratings are processed.</li>
           <li>The rating cookie stays in your browser for up to 400 days unless you delete it.</li>
+          <li>Google Analytics keeps visitor-level and event-level data for 2 months; its cookies stay in your browser for up to 2 years unless you delete them.</li>
           <li>The contact form&apos;s IP-based limit is kept only in server memory, for up to about ten minutes.</li>
           <li>Contact messages are kept in our mailbox for up to 12 months under normal circumstances, longer only for open inquiries or legal obligations; provider logs are kept according to each provider&apos;s policy.</li>
         </ul>
@@ -287,6 +355,7 @@ export default function PrivacyPolicyPage() {
         <ul className="list-disc space-y-2 pl-6 marker:text-brand-dark">
           <li><strong className="font-semibold">Ratings:</strong> you can change your rating at any time by choosing different stars. Because ratings are stored only under a hashed identifier, we may need information from the cookie in your browser to find your rating if you ask us to delete it; we will explain how when you contact us.</li>
           <li><strong className="font-semibold">Cookies:</strong> you can delete or block cookies in your browser settings.</li>
+          <li><strong className="font-semibold">Analytics:</strong> you can opt out of Google Analytics with the opt-out browser add-on described in <InfoLink href="#analytics">Analytics Services</InfoLink>.</li>
           <li><strong className="font-semibold">Contact messages:</strong> you can ask us to delete messages you sent.</li>
         </ul>
         <p>
@@ -316,7 +385,7 @@ export default function PrivacyPolicyPage() {
 
       <InfoSection id="changes" title={title.changes}>
         <p>
-          We will update this policy when our practices change, for example before adding advertising or analytics. The
+          We will update this policy when our practices change, for example before adding advertising. The
           effective date and the &ldquo;Last updated&rdquo; date at the top of this page show which version applies and
           when it was last revised. Please check this page from time to time.
         </p>
