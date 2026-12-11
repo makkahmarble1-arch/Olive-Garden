@@ -59,7 +59,7 @@ const MAIN = {
     "/wine-and-beer-to-go",
     "/buy-one-take-one",
   ],
-  "Guides and tools": ["/dinner-menu", "/hours", "/thanksgiving-hours", "/christmas-hours", "/nutrition-calculator"],
+  "Guides and tools": ["/dinner-menu", "/hours", "/thanksgiving-hours", "/christmas-hours", "/gift-cards", "/nutrition-calculator"],
   "About this website": ["/about-us", "/how-we-check-prices", "/editorial-policy", "/contact-us"],
   Optional: ["/privacy-policy", "/terms-and-conditions", "/disclaimer"],
 };
