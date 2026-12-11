@@ -1,0 +1,64 @@
+# IndexNow: tell search engines (Bing, Yandex, ...) about new, updated and
+# removed pages after each successful Vercel production deployment.
+# Script: olive-garden-menu/scripts/indexnow.mjs (reads the live sitemap and
+# submits only URLs whose <lastmod> changed since the last run).
+# Needs the repository secret INDEXNOW_KEY (same key as public/<key>.txt).
+name: IndexNow
+
+on:
+  # Sent by Vercel when a deployment succeeds.
+  repository_dispatch:
+    types:
+      - vercel.deployment.success
+  # Manual run: GitHub > Actions > IndexNow > Run workflow.
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: "Submit every sitemap URL (not only changed ones)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One run at a time, so the saved snapshot stays consistent.
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.environment == 'production'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: olive-garden-menu
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Restore the last submitted sitemap snapshot
+        uses: actions/cache/restore@v6
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+
+      - name: Submit changed URLs to IndexNow
+        run: node scripts/indexnow.mjs
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          SITE_URL: https://olivegardenmenuprices.us
+          STATE_FILE: ${{ github.workspace }}/.indexnow-state.json
+          SUBMIT_ALL: ${{ inputs.submit_all == true && 'true' || 'false' }}
+
+      - name: Save the snapshot for the next run
+        uses: actions/cache/save@v6
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
