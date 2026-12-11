@@ -115,3 +115,9 @@
 - **Search:** "thanksgiving", "black friday", "christmas", and "christmas eve" rank the articles first. The `/hours#holiday-hours` entry keeps "holiday", "easter", "new year", "july 4".
 - **No overlap between the two articles:** each mentions the other closure in one sentence with a link.
 - **Future holiday articles** (e.g. New Year's Eve) need owner approval, their own intent, a fact log, and `navGroup: "hours"`.
+
+## 10. Gift cards guide vs other pages (2026-12-11)
+
+- **`/gift-cards`** owns every gift card intent: buying, eGift, delivery times, deal status, balance, reloading, where the card works (Darden restaurants), card rules, scams, and "what $25/$50/$100 buys".
+- No other page targets gift cards. The example orders reuse shared menu prices only; the full entrée list stays on `/classic-entrees` and dinner prices on `/dinner-menu` (linked, not copied).
+- Deals: `/gift-cards` covers gift card offers only. Menu deals (Buy One Take One, weekday lunch) stay on their pages and are linked as "stretch your card" tips.

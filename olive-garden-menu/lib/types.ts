@@ -539,6 +539,23 @@ export type HolidaySpec = {
   note: string;
 };
 
+export type GuidePhotoHero = {
+  /** Small label above the H1, e.g. "Gift Card Guide 2026". */
+  eyebrow: string;
+  image: { src: string; width: number; height: number; alt: string };
+  /** Short line under the photo (what it is, not official). */
+  caption: string;
+};
+
+export type GuideHighlightIcon = "calendar" | "tag" | "store" | "cart" | "refresh" | "mail" | "shield" | "gift";
+export type GuideHighlightTone = "olive" | "gold" | "red" | "sage";
+
+export type GuideHighlights = {
+  /** H2 of the tile panel. */
+  heading: string;
+  items: { value: string; label: string; icon: GuideHighlightIcon; tone: GuideHighlightTone }[];
+};
+
 /**
  * A menu guide that is not one of the 17 menu categories (e.g. /dinner-menu):
  * it reads the shared menu data, uses the category page components, and has
@@ -596,6 +613,13 @@ export type GuidePageContent = {
   breadcrumbParent?: { label: string; href: string };
   /** Holiday articles only: seasonal accent and the quick-answer status cards under the hero. */
   holiday?: HolidaySpec;
+  /**
+   * Photo hero for a non-holiday guide (e.g. /gift-cards): the H1 on a dark
+   * olive panel beside an owner-supplied image (listed in docs/IMAGE_MANIFEST.md).
+   */
+  photoHero?: GuidePhotoHero;
+  /** Colored quick-fact tiles under the hero (verified facts only, from the fact log). */
+  highlights?: GuideHighlights;
   /** First sentence of the Sources box (default: the menu wording). */
   sourceSummary?: string;
   sections: CategorySection[];

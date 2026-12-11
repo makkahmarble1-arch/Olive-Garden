@@ -61,6 +61,8 @@ export function getMainNav(): NavItem[] {
   // Dinner Menu: a guide page (content/guides/), shown only once published.
   const dinner = guide("dinner-menu");
   if (dinner) items.push({ label: "Dinner Menu", href: guidePath(dinner) });
+  // Gift cards guide: listed under Specials & Deals (owner decision 2026-12-11).
+  const giftCards = guide("gift-cards");
   items.push({
     label: "Specials & Deals",
     children: [
@@ -68,6 +70,7 @@ export function getMainNav(): NavItem[] {
       { label: "Lunch Specials & Deals", href: "/#lunch-specials-deals" },
       ...(has("soups-salad-and-breadsticks") ? [{ label: "Soup, Salad & Breadsticks", href: cat("soups-salad-and-breadsticks").href }] : []),
       ...(has("family-style-meals") ? [{ label: "Family-Style Meals", href: cat("family-style-meals").href }] : []),
+      ...(giftCards ? [{ label: "Gift Cards", href: guidePath(giftCards) }] : []),
     ],
   });
   const hours = guide("hours");

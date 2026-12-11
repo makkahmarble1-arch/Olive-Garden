@@ -197,6 +197,12 @@ All are shown on the homepage (menu cards, Popular Menu Items) and, for Appetize
 |---|---|---|---|---|
 | `/images/home/olive-garden-menu-spread.webp` | `Catering/Create your own pasta.webp` (owner photo) | 1200 × 800 WebP, 98 KB | A table spread of pasta, a basket of breadsticks, a bowl of salad, iced tea, and small bowls of sauces and toppings | Preloaded (above the fold); same photo as the Create Your Own Pasta card, cropped wider |
 
+## Guide images
+
+| File | Source | Size | Alt text | Notes |
+|---|---|---|---|---|
+| `/images/guides/olive-garden-gift-card.webp` | `Downloads/Olive Garden gift card on olive envelope.webp` (owner-supplied illustration, 2026-12-11) | 1672 × 941 WebP, 37 KB (used unchanged) | Illustration of a green gift card with an olive branch on an olive-green envelope | `/gift-cards` hero, preloaded. **Owner decision 2026-12-11:** used although the card shows "Olive Garden" in script lettering (exception to the brand-safety rule, owner accepted the risk). Labeled on the page as an illustration, not an official Olive Garden card. |
+
 ## Menu PDF copies (Improvement 8, 2026-11-21)
 
 PDF files cannot embed WebP, so two existing owner images are also stored as small JPEG copies for the menu PDF (`scripts/menu-pdf-assets.mjs`; no new images):

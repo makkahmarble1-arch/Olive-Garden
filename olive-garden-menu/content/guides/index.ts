@@ -4,6 +4,7 @@ import { dinnerMenuGuide } from "./dinner-menu";
 import { hoursGuide } from "./hours";
 import { thanksgivingHoursGuide } from "./thanksgiving-hours";
 import { christmasHoursGuide } from "./christmas-hours";
+import { giftCardsGuide } from "./gift-cards";
 
 /**
  * Registry of menu guides that are not one of the 17 menu categories
@@ -12,7 +13,7 @@ import { christmasHoursGuide } from "./christmas-hours";
  * and sitemap from here once its status is "published".
  */
 // Holiday articles (navGroup "hours") appear in the header Hours dropdown in this order.
-export const guidePages = [dinnerMenuGuide, hoursGuide, thanksgivingHoursGuide, christmasHoursGuide] as const satisfies readonly GuidePageContent[];
+export const guidePages = [dinnerMenuGuide, hoursGuide, thanksgivingHoursGuide, christmasHoursGuide, giftCardsGuide] as const satisfies readonly GuidePageContent[];
 
 // A guide URL must never shadow a category URL (both live at the root).
 for (const guide of guidePages) {

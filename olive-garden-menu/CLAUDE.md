@@ -386,6 +386,12 @@ Apply to the homepage, every category page, shared components, and all future pa
   - The footer lists "Olive Garden Hours" under Explore More.
 - **Homepage:** its Hours and Holiday Hours sections stay, and end with links to `/hours` and `/hours#holiday-hours` (owner approval 2026-11-15; shown only while the guide is published).
 
+## Guide page: Gift Cards (2026-12-11, waiting for owner review)
+
+- **`/gift-cards`** is a guide (`content/guides/gift-cards.ts`, route `app/gift-cards/page.tsx`), listed in the header "Specials & Deals" menu (owner decision), footer, search and sitemap. Breadcrumb: Home > Menu > Gift Cards. Design: `photoHero` (`components/guide/PhotoHero.tsx`, dark olive panel + owner image) and `highlights` tiles (`components/guide/GuideHighlights.tsx`). **Owner decision 2026-12-11:** the hero uses the owner's gift card illustration although it shows "Olive Garden" in script lettering (a deliberate exception to the brand-safety rule; the owner accepted the risk). It is captioned as an illustration, not an official card. Do not extend this exception to other images.
+- Facts only from Olive Garden's gift card page and FAQ and Darden's gift card FAQ and terms (fact log `research/seo/gift-cards/FACT_VERIFICATION.md`); Darden's terms win when sources differ. **No phone numbers** (owner decision 2026-12-11); buy, balance and reload steps are plain text without links. Never state retailer prices, tipping or catering rules, or a bonus offer Olive Garden has not announced.
+- Seasonal: re-check the December 2026 deal status and the Christmas shipping count before each holiday season.
+
 ## Holiday-hours articles (2026-11-25, waiting for owner review)
 
 - **`/thanksgiving-hours`** and **`/christmas-hours`** are guides (`content/guides/thanksgiving-hours.ts`, `christmas-hours.ts`) with `navGroup: "hours"`.

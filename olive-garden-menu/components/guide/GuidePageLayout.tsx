@@ -10,6 +10,8 @@ import FAQSection from "@/components/category/FAQSection";
 import SourceNote from "@/components/category/SourceNote";
 import RelatedCategories from "@/components/category/RelatedCategories";
 import HolidayHero from "./HolidayHero";
+import PhotoHero from "./PhotoHero";
+import GuideHighlights from "./GuideHighlights";
 import HolidayStatus from "@/components/guide/HolidayStatus";
 import {
   REFERENCE_ORDER_TYPE,
@@ -99,6 +101,16 @@ export default function GuidePageLayout({ guide }: { guide: GuidePageContent }) 
             jumpLabel={guide.jumpLabel ?? "Jump to the schedule"}
             tableId={TABLE_ID}
           />
+        ) : guide.photoHero ? (
+          <PhotoHero
+            hero={guide.photoHero}
+            h1={guide.h1}
+            intro={guide.intro}
+            lastChecked={lastChecked}
+            facts={guide.heroFacts}
+            jumpLabel={guide.jumpLabel ?? "Jump to the table"}
+            tableId={TABLE_ID}
+          />
         ) : (
           <CategoryHero
             h1={guide.h1}
@@ -115,6 +127,7 @@ export default function GuidePageLayout({ guide }: { guide: GuidePageContent }) 
         )}
 
         {guide.holiday && <HolidayStatus holiday={guide.holiday} />}
+        {guide.highlights && <GuideHighlights spec={guide.highlights} />}
 
         <section aria-labelledby={TABLE_ID} className="mt-10 scroll-mt-20">
           <h2 id={TABLE_ID} className="font-display text-2xl font-bold text-ink sm:text-3xl">
